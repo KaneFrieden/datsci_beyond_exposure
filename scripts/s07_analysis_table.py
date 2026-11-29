@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
-"""With s07, we bring together the lemma inventory, lexical features and
-estimated outcomes. We check that the three sources match and keep one row
-per eligible lemma. We also mark which lemmas have the data needed for later
-models and report how many are missing. The choice of controls and the
-standardisation of predictors happen later.
+"""In s07 we put everything together: the word list (s03), the word features (s04)
+and the two estimates per word (s05). We get one row per word and mark which
+words have everything we need for the models in s08 and s09.
 """
 
 from __future__ import annotations
@@ -41,7 +39,7 @@ def input_report(name: str) -> dict:
         raise RuntimeError(f"Missing input report: {path}")
     return json.loads(path.read_text(encoding="utf-8"))
 
-# we only use an estimate if it is finite, has a finite positive standard error, and the GLM converged.
+# we only want to use an estimate if it is finite, has a finite positive standard error, and the GLM converged.
 def usable_estimate(table: pd.DataFrame, value: str, error: str) -> pd.Series:
     values = pd.to_numeric(table[value], errors="coerce").to_numpy(dtype=float)
     errors = pd.to_numeric(table[error], errors="coerce").to_numpy(dtype=float)

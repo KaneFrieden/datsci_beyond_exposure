@@ -1,15 +1,9 @@
 #!/usr/bin/env python3
-"""
-Our s06 script seeks to examine the reliability of the word-level estimates obtained in s05.
-In s05, we fit a generalized linear model (GLM) for each lemma to estimate its retention level
-and decay slope. However, these estimates are subject to uncertainty due to limited data and
-variability in learner responses. Therefore s06 now asks: how much of the observed variation
-might reflect differences between lemmas, rather than uncertainty in the estimates?
-This script reads the item outcomes from s05 and summarizes how much the fitted parameters
-vary across lemmas. It compares this variation with the standard errors and saves the results
-in a JSON report for further analysis.
-Use --limit to inspect a small alphabetical subset without writing a file; these values are
-not study results.
+"""In s06 we check how much we can trust the word-level estimates from s05.
+Every level and slope from s05 comes with a standard error (how uncertain it is).
+If the words differ much more than these errors, the differences are probably real.
+If not, they are mostly noise. We save the results as a JSON report.
+Use --limit for a small test run without saving; these numbers are not results.
 """
 
 from __future__ import annotations
@@ -37,7 +31,7 @@ def summarize(estimates: pd.Series, errors: pd.Series) -> dict:
     if not np.isfinite(se).all() or (se <= 0).any(): # we also need all standard errors to be finite and positive to compute the inverse-variance weights
         raise ValueError("Standard errors must be finite and positive.")
 
-    # a smaller SE pinpoints a more precise estimate, so it receives more weight.
+    # words with a small standard error (precise estimates) count more
     weights = 1.0 / se**2
     weighted_mean = float(np.average(values, weights=weights))
     # the Q statistic measures variation around the weighted mean. Tau-squared estimates by contrast how much of that
