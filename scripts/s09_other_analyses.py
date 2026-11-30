@@ -2,9 +2,10 @@
 """In s09 we are comparing the models relevant to H2 to H6 and describing the level-slope
 relation (H4): do the 12 word features explain retention level and time slope better
 than the baseline (practice + part of speech)?
-We compare models with BIC, adjusted R² and cross-validation, all on the same 436 words,
-each weighted and unweighted. We also describe H4 at several reference days and show
-observed answer rates by lag. Use --preview to see the results without saving.
+We compare models with BIC, adjusted R² and cross-validation on the same words within
+each run (436 in the main run), weighted and unweighted. We also describe H4 at
+several reference days and show observed answer rates by lag. Use --preview to see
+the results without saving.
 """
 
 from __future__ import annotations
