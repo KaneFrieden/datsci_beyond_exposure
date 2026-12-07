@@ -17,6 +17,7 @@ env.sh
 notes/
 *.code-workspace
 report_full_draft.ipynb
+docs/report/
 
 # Python artifacts
 __pycache__/

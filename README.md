@@ -31,6 +31,10 @@ ones and writes tables or JSON reports into the data folder.
 The analysis scripts s00 to s10 are complete. We are now writing and reviewing
 the report notebook.
 
+[docs/planning_notes.pdf](docs/planning_notes.pdf) shows our handwritten notes
+from the start of the project. Some plans changed later, for example the logistic
+second stage and the half-lives; the report lists these changes.
+
 ## Reproducing the analysis
 
 [REPRODUCE.md](REPRODUCE.md) gives the setup, source files and commands for a
