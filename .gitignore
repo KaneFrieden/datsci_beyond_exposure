@@ -16,6 +16,7 @@ env.sh
 # Local working drafts; reviewed documentation is committed separately
 notes/
 *.code-workspace
+report_full_draft.ipynb
 
 # Python artifacts
 __pycache__/

@@ -17,6 +17,7 @@ ones and writes tables or JSON reports into the data folder.
 | `s01_subset_kane.py`         | keeps English-learning events with a Spanish interface                                               |
 | `s02_lexemes_marie.py`       | splits the lexeme descriptions into word form, lemma and tags                                        |
 | `s03_inventory_zusammen.py`  | removes special cases and builds the lemma inventory (main run: `--min-lag-days 1 --min-events 200`) |
+| `prepare_s04_manifests.py`   | checks the six downloaded word-feature files and creates their source manifests                     |
 | `s04_features_kane.py`       | adds the 12 word features (norms, fastText, translation distance)                                    |
 | `s05_fit_outcomes_marie.py`  | fits one model per lemma: retention level and time slope                                             |
 | `s06_reliability.py`         | checks how much the differences between lemmas exceed estimation noise                               |
@@ -27,14 +28,20 @@ ones and writes tables or JSON reports into the data folder.
 
 ## Current stage
 
-The analysis scripts s00 to s09 are complete. We are now finishing s10 and
-writing the report as a notebook.
+The analysis scripts s00 to s10 are complete. We are now writing and reviewing
+the report notebook.
+
+## Reproducing the analysis
+
+[REPRODUCE.md](REPRODUCE.md) gives the setup, source files and commands for a
+fresh analysis run and for opening the notebook. The data and machine-specific
+paths are kept outside Git.
 
 ## External sources for s04
 
-s04 needs the following files under `DATSCI_RAW_ROOT`. They are not included in
-the repository. s04 checks the six norm and vector files against pinned SHA-256
-values.
+s04 needs the following files in the raw-data directory (`DATSCI_RAW_ROOT` if
+set, otherwise `DATSCI_DATA_ROOT/raw`). They are not included in the repository.
+s04 checks the six norm and vector files against pinned SHA-256 values.
 
 | Source                                                            | Expected file                                                                 | Download                                                                                                                                                            |
 | ----------------------------------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -61,8 +68,31 @@ raw-data directory. Choose a separate output directory for this analysis. When
 See `env.example.sh` for the
 variables. A machine-specific `env.sh` is ignored by Git.
 
-Run `.venv/bin/python scripts/s00_verify_inputs_marie.py` after setting the variables.
+### Two copies of the finished data
+
+The completed analysis exists twice: on the Extreme SSD
+(`/Volumes/Extreme SSD/datsci-data`) and on a USB stick
+(`/Volumes/256gb/datsci-data`). Both have the same layout (`raw/`, `models/`,
+the main run and the two threshold runs), so either one can be used. Attach only
+one at a time.
+
+When `DATSCI_DATA_ROOT` is not set, `src/config.py` scans the mounted volumes and
+uses the copy with the newest saved output. That way, after working on one copy,
+the code keeps using that copy instead of silently reading a stale one. Pin a
+specific copy with `DATSCI_DATA_BASE`, or check what is attached and how the
+copies differ with:
+
+```sh
+.venv/bin/python scripts/which_data.py           # overview
+.venv/bin/python scripts/which_data.py --diff    # drifted files
+```
+
+The USB copy is ~1.2 GB larger because ExFAT has no symlinks, so the HuggingFace
+cache is stored as ordinary files there. `docs/storage.md` has the details.
+
+For a fresh run, use `scripts/download_dataset.py` first, then run
+`.venv/bin/python scripts/s00_verify_inputs_marie.py`.
 The raw directory must contain the dataset and its `dataset_manifest.json`.
 The script verifies the raw file's size and MD5 against that local manifest
 without writing to the raw-data directory.
-Downloading the dataset is now handled by `scripts/download_dataset.py`, which also creates a local manifest.
+The download script also creates that local manifest.
