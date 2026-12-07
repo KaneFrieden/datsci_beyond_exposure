@@ -125,10 +125,8 @@ the main run. s10 writes its results there.
 
 ## 5. Notebook
 
-Copy `env.example.sh` to `env.sh` (Git ignores it) only if you want the data
-variables in your shell or need to pin one copy. The notebook and the scripts
-find whichever data copy is attached on their own (external SSD or USB stick)
-and print which one they used. Choose `.venv/bin/python` as the kernel, run all
+The notebook reads the main run from `DATSCI_DATA_ROOT`, so start it from a shell
+where this variable is set (see step 1). Choose `.venv/bin/python` as the kernel, run all
 cells in order and save the notebook with its outputs. Then the results are
 visible on GitHub without the large input files. To run the notebook yourself,
 you still need the data folders from above.

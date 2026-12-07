@@ -68,28 +68,6 @@ raw-data directory. Choose a separate output directory for this analysis. When
 See `env.example.sh` for the
 variables. A machine-specific `env.sh` is ignored by Git.
 
-### Two copies of the finished data
-
-The completed analysis exists twice: on the Extreme SSD
-(`/Volumes/Extreme SSD/datsci-data`) and on a USB stick
-(`/Volumes/256gb/datsci-data`). Both have the same layout (`raw/`, `models/`,
-the main run and the two threshold runs), so either one can be used. Attach only
-one at a time.
-
-When `DATSCI_DATA_ROOT` is not set, `src/config.py` scans the mounted volumes and
-uses the copy with the newest saved output. That way, after working on one copy,
-the code keeps using that copy instead of silently reading a stale one. Pin a
-specific copy with `DATSCI_DATA_BASE`, or check what is attached and how the
-copies differ with:
-
-```sh
-.venv/bin/python scripts/which_data.py           # overview
-.venv/bin/python scripts/which_data.py --diff    # drifted files
-```
-
-The USB copy is ~1.2 GB larger because ExFAT has no symlinks, so the HuggingFace
-cache is stored as ordinary files there. `docs/storage.md` has the details.
-
 For a fresh run, use `scripts/download_dataset.py` first, then run
 `.venv/bin/python scripts/s00_verify_inputs_marie.py`.
 The raw directory must contain the dataset and its `dataset_manifest.json`.
