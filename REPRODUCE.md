@@ -43,6 +43,26 @@ Now download the six files from the table "External sources for s04" in the READ
 keep their file names. The five norm files go into `norms`, the fastText archive goes
 into `vectors`. They are too large for Git, so they are not in the repository.
 
+Since the original link for `AoA_51715_words.zip` no longer works as of 29 December 2026 (Error 404), we download the Excel file from a GitHub copy instead and rebuild the original ZIP.
+The following step checks that it has the same SHA-256 value as the original:
+
+```sh
+curl -fL 'https://raw.githubusercontent.com/Stan-west-13/VSOA-WordFeatures/d5328d73fd7a3de81eb1a216e1ad284f73298932/data/AoA_51715_words.xlsx' \
+  -o "$DATSCI_DATA_ROOT/AoA_51715_words.xlsx"
+.venv/bin/python - <<'PY'
+import os, zipfile
+from pathlib import Path
+
+root = Path(os.environ["DATSCI_DATA_ROOT"])
+source = root / "AoA_51715_words.xlsx"
+info = zipfile.ZipInfo(source.name, (2012, 4, 24, 12, 46, 46))
+info.create_system = 0
+info.external_attr = 32
+with zipfile.ZipFile(root / "raw/norms/AoA_51715_words.zip", "x") as archive:
+    archive.writestr(info, source.read_bytes(), zipfile.ZIP_DEFLATED, compresslevel=5)
+PY
+```
+
 s04 only runs if each folder has a small manifest file. This script checks every file
 against the SHA-256 value pinned in s04 and then writes the manifests:
 
