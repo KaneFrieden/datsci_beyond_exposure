@@ -151,5 +151,4 @@ cells in order and save the notebook with its outputs. Then the results are
 visible on GitHub without the large input files. To run the notebook yourself,
 you still need the data folders from above.
 
-We have run every step on our own data, but we have not yet tried the whole sequence
-from a fresh clone with an empty data folder.
+We have run every step on our own data. On 29 December 2026 we ran the entire sequence from a fresh clone with an empty data folder on Linux (WSL, Python 3.12). All tables and figures matched our earlier results. Due to the 404, we used our saved copy of the AoA file in this run and tested the rebuild from GitHub separately. It yielded the identical file.
