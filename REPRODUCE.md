@@ -44,7 +44,7 @@ keep their file names. The five norm files go into `norms`, the fastText archive
 into `vectors`. They are too large for Git, so they are not in the repository.
 
 Since the original link for `AoA_51715_words.zip` no longer works as of 29 December 2026 (Error 404), we download the Excel file from a GitHub copy instead and rebuild the original ZIP.
-The following step checks that it has the same SHA-256 value as the original:
+`prepare_s04_manifests.py` below later checks that it has the same SHA-256 value as the original.
 
 ```sh
 curl -fL 'https://raw.githubusercontent.com/Stan-west-13/VSOA-WordFeatures/d5328d73fd7a3de81eb1a216e1ad284f73298932/data/AoA_51715_words.xlsx' \
