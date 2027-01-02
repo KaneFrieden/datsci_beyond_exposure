@@ -10,6 +10,8 @@ We use Python 3.12 and put the data folder next to the repository. All commands 
 run from the repository root. The scripts never overwrite earlier results, so for a
 new run you need a new, empty data folder.
 
+The commands are written for a Linux or macOS terminal. On Windows, use WSL.
+
 ## 1. Python and data folder
 
 ```sh
@@ -23,6 +25,10 @@ touch "$DATSCI_DATA_ROOT/.datsci-data-root"
 
 `DATSCI_RAW_ROOT` stays unset here, because we want to download fresh raw data. We only
 set it when we reuse the raw data of another run (see step 4).
+
+The `export` only lasts for the current terminal. In a new terminal, go back to the
+repository root and run the `export` line again. Otherwise the scripts look in the
+repository's own `data` folder and report missing files.
 
 ## 2. External inputs
 
@@ -39,11 +45,29 @@ Then we make the two folders for the word-feature files:
 mkdir -p "$DATSCI_DATA_ROOT/raw/norms" "$DATSCI_DATA_ROOT/raw/vectors"
 ```
 
-Now download the six files from the table "External sources for s04" in the README and
-keep their file names. The five norm files go into `norms`, the fastText archive goes
-into `vectors`. They are too large for Git, so they are not in the repository.
+Now we download the six files. They are too large for Git, so they are not in the
+repository. The table "External sources for s04" in the README shows where each file
+comes from. Five of them can be used as they are, and these commands save them in the
+right folder under the right name (the fastText archive is about 1.5 GB):
 
-Since the original link for `AoA_51715_words.zip` no longer works as of 29 December 2026 (Error 404), we download the Excel file from a GitHub copy instead and rebuild the original ZIP.
+```sh
+curl -fL --output-dir "$DATSCI_DATA_ROOT/raw/norms" -O \
+  'https://web.archive.org/web/20231115122317id_/http://crr.ugent.be/papers/Concreteness_ratings_Brysbaert_et_al_BRM.txt'
+curl -fL --output-dir "$DATSCI_DATA_ROOT/raw/norms" -O \
+  'https://web.archive.org/web/20230727214006id_/http://crr.ugent.be/papers/WordprevalencesSupplementaryfilefirstsubmission.xlsx'
+curl -fL --output-dir "$DATSCI_DATA_ROOT/raw/norms" -O \
+  'https://web.archive.org/web/20220701004339id_/http://crr.ugent.be/papers/SUBTLEX-US_frequency_list_with_PoS_information_final_text_version.zip'
+curl -fL --output-dir "$DATSCI_DATA_ROOT/raw/norms" -O \
+  'https://web.archive.org/web/20130927021105id_/http://crr.ugent.be/papers/Ratings_Warriner_et_al.csv'
+curl -fL --output-dir "$DATSCI_DATA_ROOT/raw/vectors" -O \
+  'https://dl.fbaipublicfiles.com/fasttext/vectors-english/crawl-300d-2M.vec.zip'
+```
+
+If archive.org answers with error 429 (too many requests), wait a while and try again, or
+open the links from the README in a browser. In that case, save the files with "Save link
+as" instead of copying the text, keep their file names and move them into `norms`.
+
+The sixth file, `AoA_51715_words.zip`, needs an extra step. Since the original link no longer works as of 29 December 2026 (Error 404), we download the Excel file from a GitHub copy instead and rebuild the original ZIP.
 `prepare_s04_manifests.py` below later checks that it has the same SHA-256 value as the original.
 
 ```sh
@@ -145,10 +169,20 @@ the main run. s10 writes its results there.
 
 ## 5. Notebook
 
-The notebook reads the main run from `DATSCI_DATA_ROOT`, so start it from a shell
-where this variable is set (see step 1). Choose `.venv/bin/python` as the kernel, run all
-cells in order and save the notebook with its outputs. Then the results are
-visible on GitHub without the large input files. To run the notebook yourself,
+The notebook `report.ipynb` reads the main run from `DATSCI_DATA_ROOT`, so this variable
+has to be set for the notebook as well. VS Code reads it from a file called `.env` in the
+repository root (ignored by Git). We create this file once, from the terminal where
+`DATSCI_DATA_ROOT` is set (see step 1):
+
+```sh
+echo "DATSCI_DATA_ROOT=$DATSCI_DATA_ROOT" > .env
+```
+
+Then open the repository folder itself in VS Code, not a folder above it. For other
+editors, start the notebook from a shell where the variable is set. Choose
+`.venv/bin/python` as the kernel and run all cells in order. The line below the first
+code cell should end in `(DATSCI_DATA_ROOT)`. Save the notebook with its outputs. Then
+the results are visible on GitHub without the large input files. To run the notebook yourself,
 you still need the data folders from above.
 
 We have run every step on our own data. On 29 December 2026 we ran the entire sequence from a fresh clone with an empty data folder on Linux (WSL, Python 3.12). All tables and figures matched our earlier results. Due to the 404, we used our saved copy of the AoA file in this run and tested the rebuild from GitHub separately. It yielded the identical file.
