@@ -28,8 +28,7 @@ ones and writes tables or JSON reports into the data folder.
 
 ## Current stage
 
-The analysis scripts s00 to s10 are complete. We are now writing and reviewing
-the report notebook.
+The analysis scripts s00 to s10, as well as the report and the report notebook are complete.
 
 [docs/planning_notes.pdf](docs/planning_notes.pdf) shows our handwritten notes
 from the start of the project. Some plans changed later, for example the logistic
