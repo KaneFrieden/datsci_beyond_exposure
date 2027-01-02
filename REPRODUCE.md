@@ -51,21 +51,20 @@ comes from. Five of them can be used as they are, and these commands save them i
 right folder under the right name (the fastText archive is about 1.5 GB):
 
 ```sh
-curl -fL --output-dir "$DATSCI_DATA_ROOT/raw/norms" -O \
-  'https://web.archive.org/web/20231115122317id_/http://crr.ugent.be/papers/Concreteness_ratings_Brysbaert_et_al_BRM.txt'
-curl -fL --output-dir "$DATSCI_DATA_ROOT/raw/norms" -O \
-  'https://web.archive.org/web/20230727214006id_/http://crr.ugent.be/papers/WordprevalencesSupplementaryfilefirstsubmission.xlsx'
-curl -fL --output-dir "$DATSCI_DATA_ROOT/raw/norms" -O \
-  'https://web.archive.org/web/20220701004339id_/http://crr.ugent.be/papers/SUBTLEX-US_frequency_list_with_PoS_information_final_text_version.zip'
-curl -fL --output-dir "$DATSCI_DATA_ROOT/raw/norms" -O \
+wget -P "$DATSCI_DATA_ROOT/raw/norms" \
+  'https://web.archive.org/web/20231115122317id_/http://crr.ugent.be/papers/Concreteness_ratings_Brysbaert_et_al_BRM.txt' \
+  'https://web.archive.org/web/20230727214006id_/http://crr.ugent.be/papers/WordprevalencesSupplementaryfilefirstsubmission.xlsx' \
+  'https://web.archive.org/web/20220701004339id_/http://crr.ugent.be/papers/SUBTLEX-US_frequency_list_with_PoS_information_final_text_version.zip' \
   'https://web.archive.org/web/20130927021105id_/http://crr.ugent.be/papers/Ratings_Warriner_et_al.csv'
-curl -fL --output-dir "$DATSCI_DATA_ROOT/raw/vectors" -O \
+wget -P "$DATSCI_DATA_ROOT/raw/vectors" \
   'https://dl.fbaipublicfiles.com/fasttext/vectors-english/crawl-300d-2M.vec.zip'
 ```
 
-If archive.org answers with error 429 (too many requests), wait a while and try again, or
-open the links from the README in a browser. In that case, save the files with "Save link
-as" instead of copying the text, keep their file names and move them into `norms`.
+We use `wget` here, because archive.org refused our `curl` requests with error 429 (too many
+requests). On macOS, `wget` has to be installed first, for example with `brew install wget`.
+If a download still fails, open the links from the README in a browser. In that case, save
+the files with "Save link as" instead of copying the text, keep their file names and move
+them into `norms`.
 
 The sixth file, `AoA_51715_words.zip`, needs an extra step. Since the original link no longer works as of 29 December 2026 (Error 404), we download the Excel file from a GitHub copy instead and rebuild the original ZIP.
 `prepare_s04_manifests.py` below later checks that it has the same SHA-256 value as the original.
